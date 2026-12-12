@@ -43,10 +43,10 @@ val DarkPalette = Palette(
     dim = Color(0xFF6E6E6E), popover = Color(0xE6262626), blue = Color(0xFF1445DC),
 )
 val LightPalette = Palette(
-    bg = Color(0xFFFCFCFC), surface = Color(0xFFF2F2F2), surface2 = Color(0xFFE8E8E8), sheet = Color(0xFFF7F7F7),
+    bg = Color(0xFFF7F7F6), surface = Color(0xFFFFFFFF), surface2 = Color(0xFFEDECE9), sheet = Color(0xFFFFFFFF),
     border = Color(0xFFDFDFDF), text = Color(0xFF0F0F0F), text2 = Color(0xFF636363), text3 = Color(0xFF9E9E9E),
     accent = Color(0xFF0F0F0F), onAccent = Color(0xFFFCFCFC), code = Color(0xFFF7F7F7), danger = Color(0xFFF4212E), isDark = false,
-    chip = Color(0xFFEDEDED), card = Color(0xFFFFFFFF), page2 = Color(0xFFF2F2F2), cardBorder = Color(0xFFE5E5E5),
+    chip = Color(0xFFEDECE9), card = Color(0xFFFFFFFF), page2 = Color(0xFFF4F3F1), cardBorder = Color(0xFFE6E5E2),
     dim = Color(0xFF9E9E9E), popover = Color(0xF2FFFFFF), blue = Color(0xFF1A5EFF),
 )
 

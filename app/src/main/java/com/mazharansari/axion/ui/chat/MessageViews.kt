@@ -62,9 +62,9 @@ fun UserBubble(m: Message, onLongPress: () -> Unit = {}) {
         }
         if (m.text.isNotBlank()) {
             SelectionContainer {
-                Text(m.text, style = Type.body, color = p.text,
-                    modifier = Modifier.clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp, bottomStart = 22.dp, bottomEnd = 6.dp)).background(p.card)
-                        .padding(horizontal = 16.dp, vertical = 12.dp))
+                Text(m.text, style = Type.body, color = if (p.isDark) Color(0xFF111111) else Color(0xFFFCFCFC),
+                    modifier = Modifier.clip(RoundedCornerShape(24.dp)).background(if (p.isDark) Color(0xFFFCFCFC) else Color(0xFF262626))
+                        .padding(horizontal = 18.dp, vertical = 13.dp))
             }
         }
     }
@@ -160,7 +160,8 @@ fun AssistantMessage(
         // Grok puts the document card first, then the words about it; images stay under the text.
         val (docs, images) = m.artifacts.partition { !it.mime.startsWith("image/") }
         docs.forEach { a -> Spacer(Modifier.height(12.dp)); ArtifactCard(a, { onOpenFile(a) }, { onDownload(a) }) }
-        if (m.text.isNotBlank()) { Spacer(Modifier.height(12.dp)); Markdown(m.text) }
+        if (m.text.isNotBlank()) { Spacer(Modifier.height(12.dp))
+            Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(if (p.isDark) Color(0xFF262626) else Color(0xFFF0EFEC)).padding(horizontal = 18.dp, vertical = 14.dp)) { Markdown(m.text) } }
         if (m.usedTools.isNotEmpty()) Text((if (m.usedTools.size == 1) "Used tool: " else "Used tools: ") + m.usedTools.joinToString(", "), style = Type.small.copy(fontSize = 13.sp), color = p.text3, modifier = Modifier.padding(top = 10.dp))   // axion-p3
         images.forEach { a -> Spacer(Modifier.height(14.dp)); ImageArtifact(a, { onOpenFile(a) }, { onDownload(a) }) }
         if (m.status == MsgStatus.INTERRUPTED) Text("Response interrupted", style = Type.body, color = p.text2, modifier = Modifier.padding(top = 10.dp))
