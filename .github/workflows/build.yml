@@ -1,7 +1,7 @@
-name: Release Build (v0.8.9)
+name: Release Build (v0.9.8 old theme)
 on:
   push:
-    branches: [axion-v089]
+    branches: [main]
   workflow_dispatch:
 jobs:
   build:
