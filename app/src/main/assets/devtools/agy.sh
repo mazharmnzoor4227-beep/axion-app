@@ -1,7 +1,7 @@
-# Antigravity CLI (agy), Google's official Linux build, pinned to the version Kodex runs (1.1.27).
-AGY_VERSION=1.1.27
+# Antigravity CLI (agy), Google's official Linux build, latest stable (1.5.30, checked 2026-12-12).
+AGY_VERSION=1.5.30
 agy_url() { case "$(arch)" in
-  arm64) echo "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.1.27-5211191891591168/linux-arm/cli_linux_arm64.tar.gz ed45f6930785aa4b42f14e07ace1c9d91a94fb76e760f54acbd7d3d3951e1f957fd456a0dae2a3124dd9a3b689bf7afb7c9303a3e4ba95037fc10063424d9bf9" ;;
+  arm64) echo "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.30-6546581994995712/linux-arm/cli_linux_arm64.tar.gz 9d8cd240217558b6bfd78d1128f61972266e2da8461f1c0a099e211042847863c50bc9873232f3927b123901585faa8513375b614cd4318817452b41562f0e83" ;;
   *) echo "${AGY_URL_X64:-} ${AGY_SHA512_X64:-}" ;;
 esac; }
 do_install() {

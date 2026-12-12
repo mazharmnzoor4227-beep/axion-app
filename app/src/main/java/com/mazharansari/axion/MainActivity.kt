@@ -28,11 +28,11 @@ class MainActivity : ComponentActivity() {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT), navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
-        handleShare(intent)
+        handleShare(intent); com.mazharansari.axion.data.OAuth.handleRedirect(this, intent?.data)
         setContent { AppRoot(vm) }
     }
 
-    override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); handleShare(intent) }
+    override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); handleShare(intent); com.mazharansari.axion.data.OAuth.handleRedirect(this, intent.data) }
 
     private fun handleShare(i: Intent?) {
         if (i?.getBooleanExtra(com.mazharansari.axion.update.AppUpdater.EXTRA_OPEN_ABOUT, false) == true) { vm.debugStart = Route.About; return }   // "update available" notification

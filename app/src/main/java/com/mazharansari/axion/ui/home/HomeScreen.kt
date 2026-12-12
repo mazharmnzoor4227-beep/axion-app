@@ -541,6 +541,7 @@ private fun DrawerContent(vm: ChatViewModel, onClose: () -> Unit, onOpen: (Strin
                     DrawerTile(Gk.voice, "Voice") { navigate(Route.VoiceCall) }
                     DrawerTile(Gk.library, "Library") { navigate(Route.Files) }
                     DrawerTile(Gk.skills, "Skills") { navigate(Route.Skills) }
+                    DrawerTile(Gk.voice, "Bots") { navigate(Route.Bots) }
                     DrawerTile(Gk.connectors, "Connectors") { navigate(Route.Connectors) }
                 }
             }

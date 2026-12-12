@@ -60,37 +60,41 @@ object Onboarding {
  */
 @Composable
 fun IntroScreen(onDone: () -> Unit) {
+    // v0.9.8: professional 3-page intro in the original Grok theme colours (#111 bg, silver accents).
     val p = P
-    val progress = remember { Animatable(Onboarding.freezeIntroAt ?: 0f) }
-    var done by remember { mutableStateOf(false) }
-    fun finish() { if (!done) { done = true; onDone() } }
-    LaunchedEffect(Unit) {
-        if (Onboarding.freezeIntroAt != null) return@LaunchedEffect
-        progress.animateTo(1f, tween(1500, easing = LinearEasing))
-        delay(300); finish()
-    }
-    val t = progress.value
-    fun seg(a: Float, b: Float) = ((t - a) / (b - a)).coerceIn(0f, 1f)
-    val markIn = FastOutSlowInEasing.transform(seg(0f, 0.45f))
-    val glow = seg(0.05f, 0.6f).let { if (it < 1f) it else 1f } * (1f - 0.35f * seg(0.6f, 1f))
-    val nameIn = FastOutSlowInEasing.transform(seg(0.35f, 0.7f))
-    val tagIn = FastOutSlowInEasing.transform(seg(0.55f, 0.9f))
-    Box(Modifier.fillMaxSize().background(Color(0xFF000000)).clickable(remember { MutableInteractionSource() }, null) { finish() }) {
-        Canvas(Modifier.fillMaxSize()) {
-            val c = Offset(size.width / 2, size.height * 0.42f)
-            drawCircle(Brush.radialGradient(listOf(Color(0xFF3B6BFF).copy(alpha = 0.38f * glow), Color(0xFF7A4DFF).copy(alpha = 0.16f * glow), Color.Transparent), c, size.minDimension * 0.62f), size.minDimension * 0.62f, c)
+    var page by remember { mutableIntStateOf(0) }
+    val pages = listOf(
+        Triple("Axion", "Tumhara AI agent, seedha tumhare phone par.", "mech"),
+        Triple("Apne bots banao", "Har bot ka apna avatar aur apna chat — main chat bilkul alag.", "cat"),
+        Triple("Connect karo, kaam shuru", "GitHub, Google aur AI providers ek tap mein connect karo.", "ghost"),
+    )
+    Box(Modifier.fillMaxSize().background(p.bg)) {
+        Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(horizontal = 28.dp)) {
+            Row(Modifier.fillMaxWidth().height(56.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    pages.indices.forEach { i -> Box(Modifier.height(6.dp).width(if (i == page) 22.dp else 6.dp).clip(RoundedCornerShape(50)).background(if (i == page) p.text else p.text3)) }
+                }
+                Spacer(Modifier.weight(1f))
+                Text("Skip", style = Type.body.copy(fontWeight = FontWeight.Medium), color = p.text2,
+                    modifier = Modifier.clip(RoundedCornerShape(50)).clickable { onDone() }.padding(horizontal = 14.dp, vertical = 8.dp))
+            }
+            AnimatedContent(targetState = page, label = "intro", modifier = Modifier.weight(1f),
+                transitionSpec = { (slideInHorizontally(tween(280)) { it / 3 } + fadeIn(tween(220))) togetherWith (slideOutHorizontally(tween(280)) { -it / 3 } + fadeOut(tween(160))) }) { pg ->
+                Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                    com.mazharansari.axion.ui.bots.BotAvatar(pages[pg].third, 120.dp)
+                    Spacer(Modifier.height(34.dp))
+                    Text(pages[pg].first, style = Type.title.copy(fontSize = 34.sp, lineHeight = 40.sp), color = p.text, textAlign = TextAlign.Center)
+                    Spacer(Modifier.height(12.dp))
+                    Text(pages[pg].second, style = Type.body.copy(fontSize = 16.sp, lineHeight = 24.sp), color = p.text2, textAlign = TextAlign.Center)
+                }
+            }
+            Box(Modifier.fillMaxWidth().height(54.dp).clip(RoundedCornerShape(50)).background(p.accent).clickable {
+                if (page >= pages.lastIndex) onDone() else page++
+            }, contentAlignment = Alignment.Center) {
+                Text(if (page >= pages.lastIndex) "Shuru karo" else "Aage", style = Type.body.copy(fontWeight = FontWeight.SemiBold), color = p.onAccent)
+            }
+            Spacer(Modifier.height(22.dp))
         }
-        Column(Modifier.fillMaxWidth().align(Alignment.Center).offset(y = (-40).dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            AxionMark(96.dp, Modifier.graphicsLayer { alpha = markIn; scaleX = 0.6f + 0.4f * markIn; scaleY = 0.6f + 0.4f * markIn; rotationZ = -18f * (1f - markIn) }, tint = Color.White)
-            Spacer(Modifier.height(26.dp))
-            Text("Axion", style = Type.title.copy(fontSize = 40.sp, lineHeight = 46.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.5.sp), color = Color.White,
-                modifier = Modifier.graphicsLayer { alpha = nameIn; translationY = 28f * (1f - nameIn) })
-            Spacer(Modifier.height(8.dp))
-            Text("Your AI agent, right on your phone", style = Type.body.copy(fontSize = 16.sp), color = Color(0xFFB4B4B4),
-                modifier = Modifier.graphicsLayer { alpha = tagIn; translationY = 20f * (1f - tagIn) })
-        }
-        Text("Skip", style = Type.body.copy(fontWeight = FontWeight.Medium), color = Color(0xFF9A9A9A),
-            modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(12.dp).clip(RoundedCornerShape(50)).clickable { finish() }.padding(horizontal = 14.dp, vertical = 8.dp))
     }
 }
 

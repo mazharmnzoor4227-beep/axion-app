@@ -34,6 +34,7 @@ sealed interface Route {
     // v0.12 — remembered approvals + scheduled tasks
     data object Approvals : Route
     data object Schedules : Route
+    data object Bots : Route
 }
 
 /** v0.5.2: routes shown with FLAG_SECURE (a key, token or password can be typed or shown on them). */

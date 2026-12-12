@@ -30,7 +30,7 @@ enum class Toolchain(
     ANDROIDSDK("androidsdk", "Android APK builder", "Android SDK 36 · Gradle 8.11", "Builds real APKs inside Build projects. ~210 MB download; Gradle libraries add ~1 GB on the first build, which is slow on a phone.", 210, 1500, needs = listOf("android")),
     GO("go", "Go", "Go toolchain", "The official Go compiler for command-line tools and servers.", 75, 240),
     RUST("rust", "Rust", "rustc · cargo (minimal)", "Rust through rustup's minimal profile. Compiling Rust on a phone is slow.", 90, 450),
-    AGY("agy", "Antigravity CLI", "agy 1.1.27", "Google's official Antigravity agent. Installed when you add an Antigravity account.", 53, 200, hidden = true);
+    AGY("agy", "Antigravity CLI", "agy 1.5.30", "Google's official Antigravity agent. Installed when you add an Antigravity account.", 53, 200, hidden = true);
 
     companion object { fun byId(id: String) = entries.firstOrNull { it.id == id } }
 }
