@@ -59,10 +59,10 @@ sealed interface ToolStatus {
  * TLS inside Linux uses Android's system CAs (/opt/axion/cacert.pem, SSL_CERT_FILE) until ca-certificates is installed.
  */
 object AgyCli {
-    const val VERSION = "1.1.27"
-    const val URL_ARM64 = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.1.27-5211191891591168/linux-arm/cli_linux_arm64.tar.gz"
-    const val SHA512_ARM64 = "ed45f6930785aa4b42f14e07ace1c9d91a94fb76e760f54acbd7d3d3951e1f957fd456a0dae2a3124dd9a3b689bf7afb7c9303a3e4ba95037fc10063424d9bf9"
-    const val BYTES_ARM64 = 53_241_342L
+    const val VERSION = "1.5.30"
+    const val URL_ARM64 = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.30-6546581994995712/linux-arm/cli_linux_arm64.tar.gz"
+    const val SHA512_ARM64 = "9d8cd240217558b6bfd78d1128f61972266e2da8461f1c0a099e211042847863c50bc9873232f3927b123901585faa8513375b614cd4318817452b41562f0e83"
+    const val BYTES_ARM64 = 110_842_222L
 
     /** Pure, unit-tested: the agy binary inside an unpacked archive (today a single file named "antigravity"). */
     fun findBinary(dir: File): File? {
