@@ -386,8 +386,19 @@ class Agent(
                     appendLine("- TERMINAL: run_command is a fresh shell each time (quick one-off commands). shell_session is ONE persistent shell — cd and exported variables survive between calls; use it for multi-step work in one place. run_background + job_output + job_kill are for commands that take many minutes (builds, downloads, servers) so the chat is not blocked.")
                     appendLine("- Load the matching skill (load_skill) before a specialised task. A GitHub URL with skills → install_skills_from_github.")
                     appendLine("- Safe steps need no permission; ask before anything destructive, paid or public. Finish with a short summary of what you did.")
-                    val skillList = skills.skills.value.filter { it.enabled }.joinToString("\n") { "  - ${it.name}: ${it.description.take(100)}" }
+                    val enabledSkills = skills.skills.value.filter { it.enabled }
+                    val skillList = enabledSkills.joinToString("\n") { "  - ${it.name}: ${it.description.take(100)}" }
                     if (skillList.isNotBlank()) { appendLine("Skills:"); appendLine(skillList) }
+                    // v0.9.8: user-installed/learned skills are injected IN FULL so the agent actually follows them.
+                    var budget = 18000
+                    enabledSkills.filter { it.source != "built-in" }.forEach { sk ->
+                        val body = skills.body(sk.name)?.take(6000).orEmpty()
+                        if (body.isNotBlank() && budget > 0) {
+                            val chunk = body.take(budget); budget -= chunk.length
+                            appendLine(); appendLine("ACTIVE SKILL \"${sk.name}\" — follow these instructions exactly for matching tasks:")
+                            appendLine(chunk)
+                        }
+                    }
                     val mcp = tools.filter { it.spec.name.startsWith("mcp_") }.map { it.spec.description.substringBefore("]").removePrefix("[") }.distinct()
                     if (mcp.isNotEmpty()) appendLine("MCP servers (tools prefixed mcp_): ${mcp.joinToString()}")
                 }

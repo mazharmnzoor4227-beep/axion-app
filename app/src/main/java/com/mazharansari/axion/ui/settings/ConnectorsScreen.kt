@@ -342,16 +342,41 @@ fun SkillsScreen(vm: ChatViewModel, back: () -> Unit) {
                     Column(Modifier.weight(1f)) { Text(f.name, style = Type.label, color = p.text); Text(f.description, style = Type.small, color = p.text2, maxLines = 2, overflow = TextOverflow.Ellipsis) }
                 }
             }
+            item {
+                var pasteName by remember { mutableStateOf("") }; var pasteText by remember { mutableStateOf("") }
+                Column(Modifier.padding(horizontal = 16.dp).fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(p.surface).padding(16.dp)) {
+                    Text("Paste karke skill add karo", style = Type.label, color = p.text)
+                    Spacer(Modifier.height(10.dp))
+                    Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(p.page2).padding(horizontal = 14.dp, vertical = 13.dp)) {
+                        if (pasteName.isEmpty()) Text("Skill ka naam", style = Type.body, color = p.text3)
+                        BasicTextField(pasteName, { pasteName = it }, singleLine = true, textStyle = Type.body.copy(color = p.text), cursorBrush = SolidColor(p.text), modifier = Modifier.fillMaxWidth())
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    Box(Modifier.fillMaxWidth().heightIn(min = 90.dp).clip(RoundedCornerShape(14.dp)).background(p.page2).padding(horizontal = 14.dp, vertical = 13.dp)) {
+                        if (pasteText.isEmpty()) Text("Skill ki instructions yahan paste karo…", style = Type.body, color = p.text3)
+                        BasicTextField(pasteText, { pasteText = it }, textStyle = Type.body.copy(color = p.text), cursorBrush = SolidColor(p.text), modifier = Modifier.fillMaxWidth())
+                    }
+                    Spacer(Modifier.height(12.dp))
+                    Pill("Add skill", icon = Gk.plus, filled = true) {
+                        if (pasteName.isNotBlank() && pasteText.isNotBlank()) scope.launch {
+                            runCatching { vm.g.skills.importFile(pasteName.trim() + ".md", pasteText.toByteArray()) }
+                                .onSuccess { msg = "Skill add ho gayi aur Active hai"; pasteName = ""; pasteText = "" }
+                                .onFailure { msg = it.message }
+                        }
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+            }
             item { SectionLabel("Installed") }
             items(skills, key = { "s_" + it.name }) { s ->
                 val learned = s.source == SkillRepo.LEARNED
                 Row(Modifier.padding(horizontal = 16.dp, vertical = 4.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(p.surface)
-                    .then(if (learned) Modifier.clickable { viewing = s } else Modifier)
+                    .clickable { viewing = s }
                     .padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     GkIcon(Gk.skills, null, 22.dp, p.text); Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         Text(s.name + when { s.source == "built-in" -> "  · built-in"; learned -> "  · Learned"; else -> "" }, style = Type.label, color = p.text)
-                        Text(s.description + if (learned) "  (tap to read or delete)" else "", style = Type.small, color = p.text2, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Text(s.description + if (s.enabled) "  · Active" else "  · Off", style = Type.small, color = p.text2, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }
                     Switch(s.enabled, { vm.g.skills.setEnabled(s.name, it) }, colors = SwitchDefaults.colors(checkedThumbColor = p.onAccent, checkedTrackColor = p.accent, uncheckedThumbColor = p.text2, uncheckedTrackColor = p.surface2, uncheckedBorderColor = p.border))
                 }
@@ -363,10 +388,10 @@ fun SkillsScreen(vm: ChatViewModel, back: () -> Unit) {
     viewing?.let { s ->
         val body = remember(s.name) { vm.g.skills.body(s.name).orEmpty() }
         AlertDialog(onDismissRequest = { viewing = null }, containerColor = p.card, shape = RoundedCornerShape(24.dp),
-            title = { Text(s.name + " · Learned", style = Type.title, color = p.text) },
+            title = { Text(s.name, style = Type.title, color = p.text) },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
-                    Text("Axion wrote this skill itself from work it did for you. It loads these instructions before that kind of task.", style = Type.small, color = p.text2)
+                    Text("Source: " + s.source + " · " + if (s.enabled) "Active — agent in instructions ko follow karta hai." else "Off hai.", style = Type.small, color = p.text2)
                     Spacer(Modifier.height(10.dp))
                     Text(body, style = Type.small.copy(fontSize = 13.sp, lineHeight = 19.sp), color = p.text)
                 }

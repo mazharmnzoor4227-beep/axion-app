@@ -340,10 +340,14 @@ internal fun ChatPane(vm: ChatViewModel, navigate: (Route) -> Unit, onBuild: () 
                 }
                 // v0.5.2 (mazhar's test): Build never shows the Ask-only key chips — it shows what Build actually needs.
                 if (messages.isEmpty() && !plus && !model && build) BuildChips(ready = vm.buildReady(), onAgy = { navigate(Route.Antigravity) }, onTools = { navigate(Route.DevTools) })
-                else if (messages.isEmpty() && !plus && !model) SuggestionChips(noKeys = connectors.isEmpty(), onConnect = { navigate(Route.Connectors) }, onSkills = { navigate(Route.Skills) }, onBuild = onBuild, onVoice = { navigate(Route.VoiceCall) })
+                else if (messages.isEmpty() && !plus && !model) SuggestionChips(noKeys = connectors.isEmpty(), onConnect = { navigate(Route.Providers) }, onSkills = { navigate(Route.Skills) }, onBuild = onBuild, onVoice = { navigate(Route.VoiceCall) })
                 // v0.9.4: the 10X tool toggles live in their own line ABOVE the box — inside the box they
                 // pushed the mic and the Send button off the right edge (no Send at all). Same chips,
                 // same behaviour, only the placement changed. Ask only: Build never shows them.
+                // v0.9.8: chat mein dikhe konsi skill active hai
+                val activeSkills = vm.g.skills.skills.collectAsState().value.filter { it.enabled && it.source != "built-in" }
+                if (activeSkills.isNotEmpty()) Text("Skill active: " + activeSkills.joinToString(", ") { it.name },
+                    style = Type.tiny.copy(fontSize = 12.sp), color = P.text3, modifier = Modifier.padding(start = 20.dp, bottom = 6.dp))
                 if (!build) ToolsRow(
                     researchOn = settings.deepResearch,
                     onResearch = { g.settings.update { it.copy(deepResearch = !it.deepResearch) } },
