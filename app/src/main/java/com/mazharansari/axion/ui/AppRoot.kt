@@ -62,7 +62,8 @@ fun AppRoot(vm: ChatViewModel) {
                         Route.Language -> LanguageScreen(vm, back)
                         Route.Advanced -> AdvancedScreen(vm, back)
                         Route.Customize -> CustomizeScreen(vm, back)
-                        Route.Connectors -> ConnectorsScreen(vm, nav, back)
+                        Route.Connectors -> AppsScreen(vm, nav, back)
+                        Route.Providers -> ConnectorsScreen(vm, nav, back)
                         Route.CustomConnector -> CustomConnectorScreen(vm, back)
                         Route.Skills -> SkillsScreen(vm, back)
                         Route.VoiceCall -> com.mazharansari.axion.ui.call.VoiceCallScreen(vm, back) { nav(Route.Connectors) }

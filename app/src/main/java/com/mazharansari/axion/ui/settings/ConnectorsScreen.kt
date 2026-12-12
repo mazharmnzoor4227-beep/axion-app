@@ -65,34 +65,11 @@ fun ConnectorsScreen(vm: ChatViewModel, nav: (Route) -> Unit, back: () -> Unit) 
     }
     val providers = remember(q) { Providers.all.filter { q.isBlank() || it.name.contains(q, true) } }
     Column(Modifier.fillMaxSize().background(p.page2)) {
-        ScreenHeader("Connectors", back)
+        ScreenHeader("Providers", back)
         LazyColumn(Modifier.weight(1f).navigationBarsPadding(), contentPadding = PaddingValues(bottom = 32.dp)) {
             item {
                 Text("Connectors let Axion use AI models and external tools. Paste any API key: Axion detects the provider and picks the best model by itself. Add several; when one hits its limit, Axion switches to the next automatically.",
                     style = Type.small.copy(fontSize = 14.sp, lineHeight = 20.sp), color = p.text2, modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp))
-                // v0.9.8: account connectors — Connect opens the provider authorize page, deep link brings you back Connected.
-                SectionLabel("Accounts · one-tap authorize")
-                SettingsGroup {
-                    val gh = com.mazharansari.axion.data.OAuth.connected(ctx, "github")
-                    val gg = com.mazharansari.axion.data.OAuth.connected(ctx, "google")
-                    SettingsRow(Gk.connectors, "GitHub", if (gh) "Connected" else "Connect dabao, GitHub authorize page khulega", chevron = false, trailing = {
-                        Pill(if (gh) "Connected" else "Connect", filled = !gh) {
-                            if (gh) com.mazharansari.axion.data.OAuth.disconnect(ctx, "github")
-                            else if (com.mazharansari.axion.data.OAuth.GITHUB_CLIENT_ID.isBlank()) open(ctx, "https://github.com/settings/developers")
-                            else com.mazharansari.axion.data.OAuth.open(ctx, com.mazharansari.axion.data.OAuth.githubUrl())
-                        }
-                    })
-                    Divider()
-                    SettingsRow(Gk.connectors, "Google", if (gg) "Connected" else "Connect dabao, Google authorize page khulega", chevron = false, trailing = {
-                        Pill(if (gg) "Connected" else "Connect", filled = !gg) {
-                            if (gg) com.mazharansari.axion.data.OAuth.disconnect(ctx, "google")
-                            else if (com.mazharansari.axion.data.OAuth.GOOGLE_CLIENT_ID.isBlank()) open(ctx, "https://console.cloud.google.com/apis/credentials")
-                            else com.mazharansari.axion.data.OAuth.open(ctx, com.mazharansari.axion.data.OAuth.googleUrl())
-                        }
-                    })
-                }
-                Text("Pehli dafa GitHub/Google par apna OAuth app register karna hoga (redirect: axion://oauth), phir Connect seedha authorize karega. Baqi providers par API key wala rasta neeche hai.",
-                    style = Type.small.copy(fontSize = 13.sp, lineHeight = 18.sp), color = p.text3, modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
                 // Paste-a-key card
                 Column(Modifier.padding(16.dp).fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(p.card).padding(16.dp)) {
                     Text("Add AI key", style = Type.label, color = p.text)
@@ -148,16 +125,6 @@ fun ConnectorsScreen(vm: ChatViewModel, nav: (Route) -> Unit, back: () -> Unit) 
             item { SectionLabel("Paid providers (optional)") }
             item { SettingsGroup { providers.filter { !it.free }.forEach { pr -> ProviderRow(pr, connectors.count { it.providerId == pr.id }, { open(ctx, pr.keyPage) }) { connectFor = pr } } } }
             item {
-                SectionLabel("Tools · MCP servers")
-                SettingsGroup {
-                    mcp.forEach { s ->
-                        SettingsRow(Gk.connectors, s.name, s.url, chevron = false, trailing = {
-                            IconTap(Gk.trash, "Remove") { vm.g.mcp.remove(s.id) }
-                        })
-                        Divider()
-                    }
-                    SettingsRow(Gk.plus, "Add custom connector", "Any remote MCP server URL") { nav(Route.CustomConnector) }
-                }
                 SectionLabel("Antigravity · usage")
                 SettingsGroup {
                     SettingsRow(Gk.rocket, "Antigravity accounts", "Several Google accounts, auto-switch on limits") { nav(Route.Antigravity) }

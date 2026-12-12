@@ -106,7 +106,8 @@ fun SettingsScreen(vm: ChatViewModel, nav: (Route) -> Unit, back: () -> Unit) {
         SectionLabel("Axion")
         SettingsGroup {
             SettingsRow(Gk.wand, "Customize Axion") { nav(Route.Customize) }
-            SettingsRow(Gk.connectors, "Connectors", subtitle = if (keys.isEmpty()) "None" else keys.joinToString(", ") { it.provider.name }.take(40)) { nav(Route.Connectors) }
+            SettingsRow(Gk.key, "Providers", subtitle = if (keys.isEmpty()) "API keys, local models, server" else keys.joinToString(", ") { it.provider.name }.take(40)) { nav(Route.Providers) }
+            SettingsRow(Gk.connectors, "Connectors", subtitle = "GitHub, Notion, Canva aur apps") { nav(Route.Connectors) }
             SettingsRow(Gk.skills, "Skills", subtitle = "${skills.count { it.enabled }} enabled") { nav(Route.Skills) }
             SettingsRow(Gk.brain, "Memory", subtitle = memCount.let { if (it == 0) "What Axion remembers about you" else "$it saved" }) { nav(Route.Memory) }
             SettingsRow(Gk.shield, "Approvals", subtitle = vm.g.approvals.rules.collectAsState().value.size.let { if (it == 0) "Commands Axion may run without asking" else "$it remembered" }) { nav(Route.Approvals) }
